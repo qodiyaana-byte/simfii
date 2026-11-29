@@ -224,7 +224,7 @@ export default function Page() {
     <div key={screen} className={`screen-enter screen-${screen}`}>
     {screen === "home" && <><section className={`home-stage ${zoom ? "zooming" : ""}`}>
       <div className="home-scene" style={stageStyle}><img className="home-img" src="/images/halaman-awal.jpg" alt="Nahwu Quest: ayo jelajahi dunia Bahasa Arab dan pahami susunan kalimatnya" draggable={false} />
-        <div className="home-title"><span className="ht-main">NAHWU<br />QUEST</span><span className="ar ar-bold ht-ar" dir="rtl">النَّحْوُ</span></div></div>
+        <div className="home-title"><span className="ht-main">NAHWU<br />QUEST</span></div></div>
       <button className="hs hs-start" aria-label="Mulai Petualangan" onClick={() => zoomThen(70, 72, () => setScreen(player ? "materi" : "identity"))} />
       <button className="hs hs-q" aria-label="Cara Bermain" onClick={() => setShowHelp(true)}>?</button>
       <button className="hs hs-help" onClick={() => setShowHelp(true)}><span className="hh-icon">📖</span><b>Cara Bermain</b><i>→</i></button>

@@ -1,0 +1,1 @@
+Letakkan TintaArabic-Bold.otf (berlisensi) di folder ini. Tanpa file itu aplikasi memakai font Marhey.
