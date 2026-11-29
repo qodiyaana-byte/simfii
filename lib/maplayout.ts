@@ -93,6 +93,8 @@ export const HUB = {
   mubtadaLine: [366, 986, 340, 64] as Rect,
   // papan sapaan di kiri atas (menimpa tulisan bawaan gambar)
   welcome: [172, 22, 218, 94] as Rect,
+  // tulisan pada sampul buku di ilustrasi anak detektif (harakat diperbaiki menjadi النَّحْوُ)
+  book: { rect: [788, 399, 86, 66] as Rect, rot: -8, bg: "linear-gradient(135deg,#3b3a47,#34343f)" },
   // judul Arab pada kartu (menimpa tulisan bawaan gambar)
   titles: { isimfiil: [366, 543, 300, 90] as Rect, mubtada: [366, 840, 300, 90] as Rect } as Partial<Record<MateriId, Rect>>,
   // tulisan Arab pada ilustrasi buku dan papan tulis (menimpa tulisan bawaan gambar)

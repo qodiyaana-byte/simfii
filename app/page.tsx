@@ -223,8 +223,9 @@ export default function Page() {
   const body = (
     <div key={screen} className={`screen-enter screen-${screen}`}>
     {screen === "home" && <><section className={`home-stage ${zoom ? "zooming" : ""}`}>
-      <div className="home-scene" style={stageStyle}><img className="home-img" src="/images/halaman-awal.jpg" alt="Nahwu Quest: ayo jelajahi dunia Bahasa Arab dan pahami susunan kalimatnya" draggable={false} />
-        <div className="home-title"><span className="ht-main">NAHWU<br />QUEST</span></div></div>
+      <div className="home-scene" style={stageStyle}><img className="home-img" src="/images/halaman-awal.jpg" alt="Nahwu Quest: ayo jelajahi dunia Bahasa Arab dengan cara yang menyenangkan" draggable={false} />
+        <div className="home-title"><span className="ht-main">Nahwu<br />Quest</span></div>
+        <div className="home-sub"><span>Ayo jelajahi dunia Bahasa Arab</span><span>dengan cara yang menyenangkan!</span></div></div>
       <button className="hs hs-start" aria-label="Mulai Petualangan" onClick={() => zoomThen(70, 72, () => setScreen(player ? "materi" : "identity"))} />
       <button className="hs hs-q" aria-label="Cara Bermain" onClick={() => setShowHelp(true)}>?</button>
       <button className="hs hs-help" onClick={() => setShowHelp(true)}><span className="hh-icon">📖</span><b>Cara Bermain</b><i>→</i></button>
@@ -288,6 +289,7 @@ export default function Page() {
                 <div className="mp hub-art" style={{ ...ui(art.rect), background: art.bg, transform: `rotate(${art.rot}deg)` }}>{words.map((w) => <span key={w} className="ar ar-bold" dir="rtl">{w}</span>)}</div>
               </Fragment>;
             })}
+            <div className="mp hub-art hub-book" style={{ ...ui(HUB.book.rect), background: HUB.book.bg, transform: `rotate(${HUB.book.rot}deg)` }}><span className="ar ar-bold" dir="rtl">النَّحْوُ</span></div>
             <div className="mp hub-line" style={ui(HUB.mubtadaLine)}><span className="ar ar-bold" dir="rtl">الْجُمْلَةُ الاِسْمِيَّةُ</span></div>
           </div>
         </div>
