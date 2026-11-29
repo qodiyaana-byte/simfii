@@ -252,7 +252,7 @@ export default function Page() {
       const labels = { home: "Beranda", materi: "Materi", peta: "Peta Misi", profil: "Profil" } as const;
       return <section className="hub-screen">
         <div className="hub-board" style={{ "--k": 1536 / HUB.w } as CSSProperties}>
-          <img className="hub-img" src={HUB.img} alt="Kumpulan Materi: Isim dan Fi'il, serta Mubtada' dan Khabar" draggable={false} />
+          <img className="hub-img" src={HUB.img} alt="Kumpulan Materi: Isim dan Fi'il, Mubtada' dan Khabar, serta Fi'il dan Fa'il" draggable={false} />
           <div className="map-overlay">
             {(["home", "materi", "peta", "profil"] as const).flatMap((k) => [
               <button key={`t-${k}`} className="mp nav-hit" style={ui(HUB.nav.top[k])} aria-label={labels[k]} onClick={navTo[k]} />,
@@ -260,18 +260,31 @@ export default function Page() {
             ])}
             {materiList.map((m) => {
               const c = HUB.cards[m.id];
+              const ex = HUB.extra[m.id];
               const done = completedBy[m.id].length;
-              return <Fragment key={m.id}>
+              const pct = `${Math.round((done / TOTAL_POS) * 100)}%`;
+              if (c) return <Fragment key={m.id}>
                 <button className="mp nav-hit hub-card" style={ui(c.card)} aria-label={`Mulai belajar ${m.title}`} onClick={() => chooseMateri(m.id)} />
-                <div className="mp hub-progress" style={ui(c.progress)} aria-label={`${done} dari ${TOTAL_POS} pos selesai`}><div className="bar"><i style={{ width: `${Math.round((done / TOTAL_POS) * 100)}%` }} /></div><small>{done}/{TOTAL_POS} pos</small></div>
+                <div className="mp hub-progress" style={ui(c.progress)} aria-label={`${done} dari ${TOTAL_POS} pos selesai`}><div className="bar"><i style={{ width: pct }} /></div><small>{done}/{TOTAL_POS} pos</small></div>
+              </Fragment>;
+              if (!ex) return null;
+              return <Fragment key={m.id}>
+                <div className="mp hub-new" style={ui(ex)}>
+                  <img className="hn-img" src="/images/materi-fiilfail.jpg" alt="" draggable={false} />
+                  <div className="hn-text"><span className="hn-badge">Materi {m.no}</span><span className="ar ar-bold hn-ar" dir="rtl">{m.arabic}</span><span className="hn-chip">{m.title}</span><p>{m.line}</p></div>
+                  <div className="hn-side"><span className="hn-btn">{done > 0 ? "Lanjut Belajar" : "Mulai Belajar"} ›</span><div className="hn-progress"><div className="bar"><i style={{ width: pct }} /></div><small>{done}/{TOTAL_POS} pos</small></div></div>
+                </div>
+                <button className="mp nav-hit hub-card" style={ui(ex)} aria-label={`Mulai belajar ${m.title}`} onClick={() => chooseMateri(m.id)} />
               </Fragment>;
             })}
             <div className="mp hub-welcome" style={ui(HUB.welcome)}><span className="ar ar-bold">أَهْلًا وَسَهْلًا</span><i>{player?.nickname || "Detektif"}</i></div>
             {materiList.map((m) => {
               const art = HUB.art[m.id];
+              const tr = HUB.titles[m.id];
+              if (!art || !tr) return null;
               const words = m.arabic.split(" ");
               return <Fragment key={`ar-${m.id}`}>
-                <div className="mp hub-title" style={ui(HUB.titles[m.id])}><span className="ar ar-bold" dir="rtl">{m.arabic}</span></div>
+                <div className="mp hub-title" style={ui(tr)}><span className="ar ar-bold" dir="rtl">{m.arabic}</span></div>
                 <div className="mp hub-art" style={{ ...ui(art.rect), background: art.bg, transform: `rotate(${art.rot}deg)` }}>{words.map((w) => <span key={w} className="ar ar-bold" dir="rtl">{w}</span>)}</div>
               </Fragment>;
             })}
@@ -314,7 +327,7 @@ export default function Page() {
                   <span className={`pl-icon ${st}`}>{st === "locked" ? <LockKeyhole size={16} /> : st === "done" ? <Check size={18} /> : "★"}</span>
                   <span className="pl-text"><b>{item.title}</b><span className="ar" dir="rtl">{item.arabic}</span></span>
                 </button>}
-                {PL.label && st === "locked" && <span className="mp mp-dim" style={pctBox(PL.label, L.w, L.h)} aria-hidden="true" />}
+                {PL.label && st === "locked" && <span className={`mp mp-dim ${L.labelSq ? "sq" : ""}`} style={pctBox(PL.label, L.w, L.h)} aria-hidden="true" />}
                 {PL.badge && <span className={`mp mp-badge ${st}`} style={{ left: `${(PL.badge.x / L.w) * 100}%`, top: `${(PL.badge.y / L.h) * 100}%` }} aria-hidden="true">
                   {st === "locked" ? <LockKeyhole size={16} /> : st === "done" ? <Check size={18} /> : "★"}
                 </span>}
@@ -356,6 +369,21 @@ export default function Page() {
             <div className="wg-head"><b>{g.title}</b>{g.note && <small>{g.note}</small>}</div>
             <div className="word-grid">{g.words.map((w) => <div className="word-card" key={w.arabic}><span className="ar word-ar" dir="rtl">{w.arabic}</span><span className="word-id">{w.meaning}</span></div>)}</div>
           </div>)}
+        </div>}
+        {slide.kind === "verbal" && <div>
+          <p className="slide-intro">{slide.intro}</p>
+          {slide.showRoles && <div className="legend"><span><i className="dot fil" /> Merah muda = fi&apos;il (kata kerja)</span><span><i className="dot mub" /> Biru = fa&apos;il (pelaku)</span><span><i className="dot obj" /> Abu-abu = objek</span></div>}
+          <div className="parts-grid">{slide.items.map((it) => <div className="part-card" key={it.fiil.ar + it.fail.ar}>
+            <div className="part-sentence" dir="rtl"><span className="ar pt khb">{it.fiil.ar}</span><span className="ar pt mub">{it.fail.ar}</span>{it.obj && <span className="ar pt obj">{it.obj.ar}</span>}</div>
+            <div className="part-roles">
+              <div className="pr khb"><small>Fi&apos;il · kata kerja</small><span className="ar" dir="rtl">{it.fiil.ar}</span><em>{it.fiil.id}</em></div>
+              <div className="pr mub"><small>Fa&apos;il · pelaku</small><span className="ar" dir="rtl">{it.fail.ar}</span><em>{it.fail.id}</em></div>
+              {it.obj && <div className="pr obj"><small>Objek</small><span className="ar" dir="rtl">{it.obj.ar}</span><em>{it.obj.id}</em></div>}
+            </div>
+            <div className="part-meaning">{it.meaning}</div>
+            {it.note && <div className="part-note">💡 <span><Mixed text={it.note} /></span></div>}
+          </div>)}</div>
+          {slide.tip && <div className="part-tip"><b>💡 Kunci mengingat:</b> {slide.tip}</div>}
         </div>}
         {slide.kind === "recap" && <div>
           <p className="slide-intro">{slide.intro}</p>

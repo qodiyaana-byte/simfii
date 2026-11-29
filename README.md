@@ -1,6 +1,6 @@
 # Nahwu Quest: Media Belajar Nahwu
 
-Media pembelajaran bahasa Arab kelas VII. Setelah masuk, murid memilih materi di halaman **Kumpulan Materi**, lalu menjelajahi enam pos petualangan pada peta desa. Materi yang tersedia: **Mubtada' dan Khabar** (الْجُمْلَةُ الاِسْمِيَّةُ) dan **Isim dan Fi'il**.
+Media pembelajaran bahasa Arab kelas VII. Setelah masuk, murid memilih materi di halaman **Kumpulan Materi**, lalu menjelajahi enam pos petualangan pada peta desa. Materi yang tersedia: **Isim dan Fi'il**, **Mubtada' dan Khabar** (الْجُمْلَةُ الاِسْمِيَّةُ), dan **Fi'il dan Fa'il** (الْجُمْلَةُ الْفِعْلِيَّةُ).
 
 ## Kumpulan Materi
 
@@ -80,6 +80,21 @@ npm run dev
 ```
 
 Gunakan Node.js 20.9 atau lebih baru.
+
+## Materi 03: Fi'il dan Fa'il (الْفِعْلُ وَالْفَاعِلُ)
+
+Berbasis modul jumlah fi'liyah. Peta memakai gambar Pasar Malam (`peta-fiilfail.jpg`): judul, label pos, dan tombol Kumpulan Materi memakai tulisan bawaan gambar. Kartunya di Kumpulan Materi digambar ulang menimpa kartu "Materi Selanjutnya" (`HUB.extra` di `lib/maplayout.ts`).
+
+| Pos | Isi | Soal |
+| --- | --- | --- |
+| 1. Pengertian | jumlah fi'liyah; definisi fi'il; definisi fa'il; contoh | 5 |
+| 2. Jenis Fi'il | madhi; mudhari'; amr; contoh | 5 |
+| 3. Jenis Fa'il | bentuk (nama, kata benda, profesi); mudzakkar dan muannats; mufrad, mutsanna, jamak; contoh | 7 |
+| 4. Tanda-Tanda | tanda fi'il; tanda fa'il; contoh | 6 |
+| 5. I'rab | fa'il marfu'; fi'il mengikuti jenis fa'il; fi'il tetap tunggal; rangkuman | 7 |
+| 6. Latihan Soal | skor tiap pos, nilai akhir, dan pembahasan | - |
+
+Soal memakai id `f1-01` dst. Dashboard murid dan guru memisahkan nilai ketiga materi.
 
 ## Font Arab judul
 

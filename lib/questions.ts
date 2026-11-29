@@ -1,9 +1,9 @@
-export type MateriKey = "mubtada" | "isimfiil";
+export type MateriKey = "mubtada" | "isimfiil" | "fiilfail";
 export type Question = {
   id: string;
   materi: MateriKey;
   position: 1 | 2 | 3 | 4 | 5;
-  category: "isim" | "fiil" | "beda" | "campuran" | "ismiyah" | "definisi" | "syarat" | "implikasi";
+  category: "isim" | "fiil" | "beda" | "campuran" | "ismiyah" | "definisi" | "syarat" | "implikasi" | "pengertian" | "jenisfiil" | "jenisfail" | "tanda" | "irab";
   prompt: string;
   options: string[]; // urutan sesuai tampilan (A, B, C, ...)
   answer: string;
@@ -14,7 +14,7 @@ export type Question = {
 const q = (
   id: string, position: Question["position"], category: Question["category"],
   prompt: string, options: string[], answerIndex: number, reason: string
-): Question => ({ id, materi: id.startsWith("m") ? "mubtada" : "isimfiil", position, category, prompt, options, answer: options[answerIndex], reason });
+): Question => ({ id, materi: id.startsWith("m") ? "mubtada" : id.startsWith("f") ? "fiilfail" : "isimfiil", position, category, prompt, options, answer: options[answerIndex], reason });
 
 export const questions: Question[] = [
   // ===== MATERI ISIM DAN FI'IL (id diawali "p") =====
@@ -218,6 +218,107 @@ export const questions: Question[] = [
   q("m5-07", 5, "campuran", "Lengkapi: الْبِنْتُ ... (anak perempuan itu rajin). Khabar yang tepat adalah ...",
     ["مُجْتَهِدَةٌ", "الْمُجْتَهِدَةُ", "مُجْتَهِدٌ"], 0,
     "مُجْتَهِدَةٌ muannats (sesuai الْبِنْتُ), bertanwin (nakirah), dan marfu'. الْمُجْتَهِدَةُ diberi ال sehingga bukan khabar."),
+
+  // ===== MATERI FI'IL DAN FA'IL (id diawali "f") =====
+  // POS 1: Pengertian (5 soal)
+  q("f1-01", 1, "pengertian", "Kalimat yang diawali dengan kata kerja disebut ...",
+    ["Huruf jar", "Jumlah ismiyah", "Jumlah fi'liyah"], 2,
+    "Kalimat yang diawali fi'il (kata kerja) disebut jumlah fi'liyah. Kalimat yang diawali isim disebut jumlah ismiyah."),
+  q("f1-02", 1, "pengertian", "Pola dasar jumlah fi'liyah adalah ...",
+    ["Fi'il + fa'il", "Mubtada' + khabar", "Fa'il + fi'il"], 0,
+    "Dalam jumlah fi'liyah, kata kerja (fi'il) diletakkan lebih dulu, lalu pelakunya (fa'il)."),
+  q("f1-03", 1, "pengertian", "Fi'il adalah ...",
+    ["Kata benda yang melakukan pekerjaan", "Kata yang menunjukkan pekerjaan yang terikat waktu (kata kerja)", "Kata ganti orang"], 1,
+    "Fi'il adalah kata kerja, yaitu kata yang menunjukkan pekerjaan atau peristiwa yang terikat oleh waktu."),
+  q("f1-04", 1, "pengertian", "Fa'il adalah ...",
+    ["Kata kerja perintah", "Kata yang menunjukkan waktu lampau", "Pelaku berupa isim yang berada setelah fi'il"], 2,
+    "Fa'il adalah pelaku pekerjaan (subjek) berupa isim, dan letaknya setelah fi'il."),
+  q("f1-05", 1, "pengertian", "Pada kalimat كَتَبَ أَحْمَدُ, fa'il-nya adalah ...",
+    ["أَحْمَدُ", "كَتَبَ أَحْمَدُ", "كَتَبَ"], 0,
+    "أَحْمَدُ adalah pelaku yang menulis, sehingga fa'il. كَتَبَ adalah fi'il."),
+
+  // POS 2: Jenis fi'il (5 soal)
+  q("f2-01", 2, "jenisfiil", "Fi'il yang menunjukkan pekerjaan yang sudah dilakukan disebut fi'il ...",
+    ["Amr", "Madhi", "Mudhari'"], 1,
+    "Fi'il madhi adalah kata kerja bentuk lampau, yaitu pekerjaan yang sudah dilakukan."),
+  q("f2-02", 2, "jenisfiil", "Manakah yang termasuk fi'il mudhari'?",
+    ["اُكْتُبْ", "كَتَبَ", "يَكْتُبُ"], 2,
+    "يَكْتُبُ diawali يَ dan berarti sedang menulis, sehingga fi'il mudhari'. كَتَبَ adalah madhi dan اُكْتُبْ adalah amr."),
+  q("f2-03", 2, "jenisfiil", "اُكْتُبْ berarti \"tulislah!\" dan termasuk fi'il ...",
+    ["Amr", "Madhi", "Mudhari'"], 0,
+    "Kata kerja perintah disebut fi'il amr."),
+  q("f2-04", 2, "jenisfiil", "ذَهَبَ berarti ...",
+    ["Pergilah!", "Telah pergi", "Sedang pergi"], 1,
+    "ذَهَبَ adalah fi'il madhi yang berarti telah pergi."),
+  q("f2-05", 2, "jenisfiil", "يَجْلِسُ berarti ...",
+    ["Duduklah!", "Telah duduk", "Sedang duduk"], 2,
+    "يَجْلِسُ adalah fi'il mudhari' yang berarti sedang atau akan duduk."),
+
+  // POS 3: Jenis fa'il (7 soal)
+  q("f3-01", 3, "jenisfail", "Manakah yang dapat menjadi fa'il?",
+    ["أَحْمَدُ", "يَذْهَبُ", "كَتَبَ"], 0,
+    "Fa'il harus isim. أَحْمَدُ adalah nama orang (isim), sedangkan كَتَبَ dan يَذْهَبُ adalah fi'il."),
+  q("f3-02", 3, "jenisfail", "Fa'il selalu berupa ...",
+    ["Fi'il", "Isim", "Huruf"], 1,
+    "Fa'il adalah isim, misalnya nama orang, kata benda umum, atau profesi."),
+  q("f3-03", 3, "jenisfail", "Manakah yang merupakan fa'il berupa nama perempuan?",
+    ["كَتَبَتْ", "اُكْتُبْ", "فَاطِمَةُ"], 2,
+    "فَاطِمَةُ adalah nama perempuan (isim). كَتَبَتْ adalah fi'il madhi dan اُكْتُبْ adalah fi'il amr."),
+  q("f3-04", 3, "jenisfail", "Fa'il الْمُدَرِّسَةُ (guru perempuan) termasuk fa'il ...",
+    ["Muannats", "Jamak taksir", "Mudzakkar"], 0,
+    "الْمُدَرِّسَةُ berakhiran ة dan menunjukkan perempuan, sehingga muannats."),
+  q("f3-05", 3, "jenisfail", "الطَّالِبَانِ menunjukkan fa'il yang berjumlah ...",
+    ["Satu", "Dua", "Banyak"], 1,
+    "Akhiran ـَانِ menunjukkan mutsanna (dua)."),
+  q("f3-06", 3, "jenisfail", "الطُّلَّابُ menunjukkan fa'il yang berjumlah ...",
+    ["Satu", "Dua", "Banyak"], 2,
+    "الطُّلَّابُ adalah jamak taksir dari الطَّالِبُ, yang berarti banyak siswa."),
+  q("f3-07", 3, "jenisfail", "Manakah fa'il yang berupa profesi?",
+    ["الْمُدَرِّسُ", "أَحْمَدُ", "يَكْتُبُ"], 0,
+    "الْمُدَرِّسُ (guru) adalah nama pekerjaan atau profesi. أَحْمَدُ adalah nama orang dan يَكْتُبُ adalah fi'il."),
+
+  // POS 4: Tanda-tanda (6 soal)
+  q("f4-01", 4, "tanda", "Fi'il madhi pada umumnya berakhiran harakat ...",
+    ["Dhammah", "Fathah", "Kasrah"], 1,
+    "Fi'il madhi dasar berakhiran fathah, misalnya كَتَبَ."),
+  q("f4-02", 4, "tanda", "Fi'il mudhari' diawali salah satu huruf ...",
+    ["س ش ص ض", "ب ج د ه", "أ ن ي ت"], 2,
+    "Fi'il mudhari' diawali salah satu huruf mudhara'ah, yaitu أ ن ي ت."),
+  q("f4-03", 4, "tanda", "Untuk fa'il perempuan, fi'il madhi ditambah ...",
+    ["تْ di akhir", "يَ di awal", "ال di awal"], 0,
+    "Fi'il madhi untuk fa'il perempuan ditambah تْ di akhirnya, misalnya كَتَبَتْ."),
+  q("f4-04", 4, "tanda", "Tanda fa'il adalah ...",
+    ["Berupa fi'il dan manshub", "Berupa isim dan marfu'", "Berupa huruf dan majrur"], 1,
+    "Fa'il berupa isim dan marfu', yaitu berakhiran dhammah atau tanwin dhammah."),
+  q("f4-05", 4, "tanda", "Tanda bahwa يَكْتُبُ adalah fi'il mudhari' adalah ...",
+    ["Berakhiran تْ", "Diawali ال", "Berawalan يَ"], 2,
+    "Fi'il mudhari' diawali huruf mudhara'ah. يَكْتُبُ diawali يَ."),
+  q("f4-06", 4, "tanda", "Untuk fa'il perempuan, huruf depan fi'il mudhari' diganti menjadi ...",
+    ["تَ", "أَ", "يَ"], 0,
+    "Fi'il mudhari' untuk fa'il perempuan berawalan تَ, misalnya تَكْتُبُ."),
+
+  // POS 5: I'rab fi'il dan fa'il (7 soal)
+  q("f5-01", 5, "irab", "Harakat akhir fa'il adalah ...",
+    ["Kasrah (majrur)", "Dhammah (marfu')", "Fathah (manshub)"], 1,
+    "Fa'il selalu marfu', yaitu berakhiran dhammah atau tanwin dhammah."),
+  q("f5-02", 5, "irab", "Manakah kalimat yang benar?",
+    ["يَشْرَبُ الْأُسْتَاذَ الشَّايَ", "يَشْرَبُ الْأُسْتَاذِ الشَّايَ", "يَشْرَبُ الْأُسْتَاذُ الشَّايَ"], 2,
+    "Fa'il الْأُسْتَاذُ harus marfu' (dhammah). Pada dua kalimat lainnya fa'il berharakat fathah dan kasrah sehingga salah."),
+  q("f5-03", 5, "irab", "Fa'il-nya فَاطِمَةُ (perempuan). Kalimat yang benar adalah ...",
+    ["ذَهَبَتْ فَاطِمَةُ إِلَى الْمَكْتَبَةِ", "ذَهَبَا فَاطِمَةُ إِلَى الْمَكْتَبَةِ", "ذَهَبَ فَاطِمَةُ إِلَى الْمَكْتَبَةِ"], 0,
+    "Fa'il perempuan membuat fi'il madhi ditambah تْ, jadi ذَهَبَتْ. Bentuk ذَهَبَ dan ذَهَبَا tidak sesuai."),
+  q("f5-04", 5, "irab", "Fi'il mudhari' yang tepat untuk fa'il عَائِشَةُ adalah ...",
+    ["يَقْرَأُ", "تَقْرَأُ", "أَقْرَأُ"], 1,
+    "عَائِشَةُ adalah perempuan, sehingga fi'il mudhari' berawalan تَ: تَقْرَأُ."),
+  q("f5-05", 5, "irab", "Kalimat yang benar untuk \"dua siswa sedang pergi\" adalah ...",
+    ["يَذْهَبَانِ الطَّالِبَانِ", "يَذْهَبُونَ الطَّالِبَانِ", "يَذْهَبُ الطَّالِبَانِ"], 2,
+    "Jika fa'il disebut jelas, fi'il di awal tetap tunggal meskipun fa'il-nya dua. Jadi يَذْهَبُ, bukan يَذْهَبَانِ."),
+  q("f5-06", 5, "irab", "Kalimat yang benar untuk \"para siswa sedang pergi\" adalah ...",
+    ["يَذْهَبُ الطُّلَّابُ", "يَذْهَبَانِ الطُّلَّابُ", "يَذْهَبُونَ الطُّلَّابُ"], 0,
+    "Fi'il di awal tetap tunggal meskipun fa'il-nya banyak. Jadi يَذْهَبُ, bukan يَذْهَبُونَ."),
+  q("f5-07", 5, "irab", "Pada كَتَبَتِ التِّلْمِيذَةُ الدَّرْسَ, apa fa'il-nya dan mengapa fi'ilnya ditambah تْ?",
+    ["Fa'il = كَتَبَتِ; fi'il ditambah تْ karena fa'il laki-laki", "Fa'il = التِّلْمِيذَةُ; fi'il ditambah تْ karena fa'il perempuan", "Fa'il = الدَّرْسَ; fi'il ditambah تْ karena fa'il banyak"], 1,
+    "Pelaku yang menulis adalah التِّلْمِيذَةُ (siswi), sehingga ia fa'il. Karena perempuan, fi'il madhi ditambah تْ. الدَّرْسَ adalah objek."),
 ];
 
 export const questionsOf = (materi: MateriKey): Question[] => questions.filter((item) => item.materi === materi);

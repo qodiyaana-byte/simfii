@@ -6,8 +6,11 @@ export type WordGroup = { title: string; note?: string; tag?: FiilTag; words: Wo
 export type PartWord = { ar: string; id: string };
 // Satu kalimat jumlah ismiyah yang dipecah menjadi mubtada' dan khabar.
 export type PartExample = { mubtada: PartWord; khabar: PartWord; meaning: string; note?: string };
+// Satu kalimat jumlah fi'liyah: fi'il + fa'il (+ maf'ul bih bila ada).
+export type VerbalExample = { fiil: PartWord; fail: PartWord; obj?: PartWord; meaning: string; note?: string };
 export type Slide =
   | { kind: "definition"; title: string; arabic: string; text: string; examples: Word[] }
+  | { kind: "verbal"; title: string; intro: string; showRoles?: boolean; items: VerbalExample[]; tip?: string }
   | { kind: "recap"; title: string; intro: string; points: { head: string; text: string; examples: { ar: string; id: string }[] }[]; tip?: string }
   | { kind: "parts"; title: string; intro: string; showRoles?: boolean; items: PartExample[]; tip?: string }
   | { kind: "signs"; title: string; intro: string; items: Sign[]; tag?: FiilTag }
@@ -350,9 +353,292 @@ export const mubtadaSummaryRows = [
 ];
 
 /* ============================================================
+   MATERI 03: FI'IL DAN FA'IL (الْجُمْلَةُ الْفِعْلِيَّةُ)
+   Susunan pos sama: 6 pos pada peta Pasar Malam. Pos 1-5 = materi lalu evaluasi (5, 5, 7, 6, 7 soal), Pos 6 = skor.
+   ============================================================ */
+export const fiilfailPositions: MapPosition[] = [
+  { id: 1, title: "Pengertian", subtitle: "Jumlah fi'liyah = fi'il + fa'il", icon: "🏪", arabic: "التَّعْرِيفُ", x: 0, y: 0, color: "#e03a5a" },
+  { id: 2, title: "Jenis Fi'il", subtitle: "Madhi, mudhari', dan amr", icon: "🎪", arabic: "أَنْوَاعُ الْفِعْلِ", x: 0, y: 0, color: "#1e88e5" },
+  { id: 3, title: "Jenis Fa'il", subtitle: "Bentuk, jenis kelamin, dan jumlah fa'il", icon: "🏮", arabic: "أَنْوَاعُ الْفَاعِلِ", x: 0, y: 0, color: "#1f9a58" },
+  { id: 4, title: "Tanda-Tanda", subtitle: "Ciri fi'il dan ciri fa'il", icon: "🔎", arabic: "الْعَلَامَاتُ", x: 0, y: 0, color: "#8e44ad" },
+  { id: 5, title: "I'rab", subtitle: "Fa'il marfu' dan kesesuaian fi'il", icon: "🎡", arabic: "الْإِعْرَابُ", x: 0, y: 0, color: "#f5a623" },
+  { id: 6, title: "Latihan Soal", subtitle: "Skor setiap pos dan nilai akhir", icon: "🏆", arabic: "النَّتِيجَةُ", x: 0, y: 0, color: "#ec407a" },
+];
+
+const g = (t: string, hl = false): Seg => (hl ? { t, hl: true } : { t });
+const SG = (name: string, rule: string, segs: Seg[], part: string, meaning: string, extra: { ar: string; id: string }[]) => ({ name, rule, segs, part, meaning, extra });
+const V = (f: string, fi: string, a: string, ai: string, meaning: string, note?: string, obj?: [string, string]): VerbalExample =>
+  ({ fiil: { ar: f, id: fi }, fail: { ar: a, id: ai }, ...(obj ? { obj: { ar: obj[0], id: obj[1] } } : {}), meaning, ...(note ? { note } : {}) });
+
+export const fiilfailSlides: Record<number, Slide[]> = {
+  1: [
+    {
+      kind: "definition", title: "Jumlah Fi'liyah: Fi'il Lebih Dulu, Lalu Fa'il", arabic: "الْجُمْلَةُ الْفِعْلِيَّةُ",
+      text: "Kalimat yang diawali dengan kata kerja disebut jumlah fi'liyah. Pola dasarnya: fi'il (kata kerja) lalu fa'il (pelaku). Berbeda dengan bahasa Indonesia yang berpola subjek lalu predikat, dalam bahasa Arab kata kerja diletakkan lebih dulu daripada pelakunya.",
+      examples: [
+        { arabic: "كَتَبَ أَحْمَدُ", meaning: "Ahmad telah menulis" },
+        { arabic: "ذَهَبَ الطَّالِبُ", meaning: "Siswa itu telah pergi" },
+        { arabic: "جَلَسَ الْوَلَدُ", meaning: "Anak laki-laki itu telah duduk" },
+        { arabic: "قَرَأَتْ عَائِشَةُ", meaning: "Aisyah telah membaca" },
+        { arabic: "يَكْتُبُ الْمُدَرِّسُ", meaning: "Guru itu sedang menulis" },
+        { arabic: "تَذْهَبُ فَاطِمَةُ", meaning: "Fatimah sedang pergi" },
+      ],
+    },
+    {
+      kind: "definition", title: "Definisi Fi'il", arabic: "الْفِعْلُ",
+      text: "Fi'il adalah kata yang menunjukkan pekerjaan atau peristiwa yang terikat oleh waktu (kata kerja). Pada jumlah fi'liyah, fi'il berada di awal kalimat dan berfungsi sebagai predikat.",
+      examples: [
+        { arabic: "كَتَبَ", meaning: "telah menulis" },
+        { arabic: "ذَهَبَ", meaning: "telah pergi" },
+        { arabic: "جَلَسَ", meaning: "telah duduk" },
+        { arabic: "يَقْرَأُ", meaning: "sedang membaca" },
+        { arabic: "يَكْتُبُ", meaning: "sedang menulis" },
+        { arabic: "يَذْهَبُ", meaning: "sedang pergi" },
+      ],
+    },
+    {
+      kind: "definition", title: "Definisi Fa'il", arabic: "الْفَاعِلُ",
+      text: "Fa'il adalah isim (kata benda atau nama) yang melakukan pekerjaan. Letaknya selalu setelah fi'il. Dalam bahasa Indonesia, fa'il sama dengan subjek atau pelaku.",
+      examples: [
+        { arabic: "أَحْمَدُ", meaning: "fa'il pada: كَتَبَ أَحْمَدُ" },
+        { arabic: "الطَّالِبُ", meaning: "fa'il pada: ذَهَبَ الطَّالِبُ" },
+        { arabic: "فَاطِمَةُ", meaning: "fa'il pada: ذَهَبَتْ فَاطِمَةُ" },
+        { arabic: "الْمُدَرِّسُ", meaning: "fa'il pada: يَكْتُبُ الْمُدَرِّسُ" },
+        { arabic: "الْوَلَدُ", meaning: "fa'il pada: جَلَسَ الْوَلَدُ" },
+        { arabic: "عَائِشَةُ", meaning: "fa'il pada: قَرَأَتْ عَائِشَةُ" },
+      ],
+    },
+    {
+      kind: "verbal", title: "Contoh Fi'il dan Fa'il", showRoles: true,
+      intro: "Perhatikan setiap kalimat. Merah muda adalah fi'il (kata kerja), biru adalah fa'il (pelaku), dan abu-abu adalah objek bila ada.",
+      items: [
+        V("كَتَبَ", "telah menulis", "أَحْمَدُ", "Ahmad", "Ahmad telah menulis"),
+        V("ذَهَبَ", "telah pergi", "الطَّالِبُ", "siswa itu", "Siswa itu telah pergi"),
+        V("جَلَسَ", "telah duduk", "الْوَلَدُ", "anak laki-laki itu", "Anak laki-laki itu telah duduk"),
+        V("قَرَأَ", "telah membaca", "أَحْمَدُ", "Ahmad", "Ahmad telah membaca Al-Qur'an", undefined, ["الْقُرْآنَ", "Al-Qur'an"]),
+        V("يَكْتُبُ", "sedang menulis", "الْمُدَرِّسُ", "guru itu", "Guru itu sedang menulis pelajaran", undefined, ["الدَّرْسَ", "pelajaran"]),
+        V("تَذْهَبُ", "sedang pergi", "فَاطِمَةُ", "Fatimah", "Fatimah sedang pergi"),
+      ],
+      tip: "Cara mudah: cari kata kerja di depan, itulah fi'il. Lalu tanya siapa yang melakukannya, itulah fa'il.",
+    },
+  ],
+  2: [
+    {
+      kind: "definition", title: "Fi'il Madhi: Sudah Dilakukan", arabic: "الْفِعْلُ الْمَاضِي",
+      text: "Fi'il madhi adalah kata kerja bentuk lampau, yaitu pekerjaan yang sudah dilakukan. Bentuk dasarnya berakhiran fathah.",
+      examples: [
+        { arabic: "كَتَبَ", meaning: "telah menulis" },
+        { arabic: "ذَهَبَ", meaning: "telah pergi" },
+        { arabic: "جَلَسَ", meaning: "telah duduk" },
+        { arabic: "قَرَأَ", meaning: "telah membaca" },
+        { arabic: "أَكَلَ", meaning: "telah makan" },
+        { arabic: "شَرِبَ", meaning: "telah minum" },
+      ],
+    },
+    {
+      kind: "definition", title: "Fi'il Mudhari': Sedang atau Akan Dilakukan", arabic: "الْفِعْلُ الْمُضَارِعُ",
+      text: "Fi'il mudhari' adalah kata kerja bentuk sekarang atau akan datang, yaitu pekerjaan yang sedang atau akan dilakukan. Awal katanya selalu diawali salah satu huruf أ ن ي ت.",
+      examples: [
+        { arabic: "يَكْتُبُ", meaning: "sedang menulis" },
+        { arabic: "يَذْهَبُ", meaning: "sedang pergi" },
+        { arabic: "يَجْلِسُ", meaning: "sedang duduk" },
+        { arabic: "يَقْرَأُ", meaning: "sedang membaca" },
+        { arabic: "يَأْكُلُ", meaning: "sedang makan" },
+        { arabic: "يَشْرَبُ", meaning: "sedang minum" },
+      ],
+    },
+    {
+      kind: "definition", title: "Fi'il Amr: Perintah", arabic: "فِعْلُ الْأَمْرِ",
+      text: "Fi'il amr adalah kata kerja perintah. Pelajaran ini fokus pada madhi dan mudhari', sedangkan fi'il amr menjadi pengetahuan tambahan.",
+      examples: [
+        { arabic: "اُكْتُبْ", meaning: "tulislah!" },
+        { arabic: "اِذْهَبْ", meaning: "pergilah!" },
+        { arabic: "اِجْلِسْ", meaning: "duduklah!" },
+        { arabic: "اِقْرَأْ", meaning: "bacalah!" },
+        { arabic: "كُلْ", meaning: "makanlah!" },
+        { arabic: "اِشْرَبْ", meaning: "minumlah!" },
+      ],
+    },
+    {
+      kind: "verbal", title: "Contoh: Madhi dan Mudhari' dengan Fa'il yang Sama", showRoles: false,
+      intro: "Lihat bagaimana bentuk fi'il berubah ketika waktunya berubah, sedangkan fa'il-nya tetap.",
+      items: [
+        V("كَتَبَ", "telah menulis", "أَحْمَدُ", "Ahmad", "Ahmad telah menulis", "Fi'il madhi: pekerjaan sudah dilakukan."),
+        V("يَكْتُبُ", "sedang menulis", "أَحْمَدُ", "Ahmad", "Ahmad sedang menulis", "Fi'il mudhari': pekerjaan sedang atau akan dilakukan."),
+        V("ذَهَبَ", "telah pergi", "الطَّالِبُ", "siswa itu", "Siswa itu telah pergi", "Fi'il madhi: pekerjaan sudah dilakukan."),
+        V("يَذْهَبُ", "sedang pergi", "الطَّالِبُ", "siswa itu", "Siswa itu sedang pergi", "Fi'il mudhari': pekerjaan sedang atau akan dilakukan."),
+        V("جَلَسَ", "telah duduk", "الْوَلَدُ", "anak laki-laki itu", "Anak laki-laki itu telah duduk", "Fi'il madhi: pekerjaan sudah dilakukan."),
+        V("يَجْلِسُ", "sedang duduk", "الْوَلَدُ", "anak laki-laki itu", "Anak laki-laki itu sedang duduk", "Fi'il mudhari': pekerjaan sedang atau akan dilakukan."),
+      ],
+      tip: "Madhi artinya sudah, mudhari' artinya sedang atau akan, dan amr artinya perintah.",
+    },
+  ],
+  3: [
+    {
+      kind: "signs", title: "Fa'il Berdasarkan Bentuknya",
+      intro: "Fa'il selalu berupa isim. Bentuknya bisa nama orang, kata benda umum, atau profesi. Perhatikan bagian merah sebagai fa'il.",
+      items: [
+        SG("1. Nama orang laki-laki", "Nama laki-laki yang melakukan pekerjaan.", [g("كَتَبَ "), g("أَحْمَدُ", true)], "أَحْمَدُ", "Ahmad telah menulis",
+          [X("ذَهَبَ يُوسُفُ", "Yusuf telah pergi"), X("جَلَسَ إِبْرَاهِيمُ", "Ibrahim telah duduk"), X("قَرَأَ أَحْمَدُ", "Ahmad telah membaca")]),
+        SG("2. Nama orang perempuan", "Nama perempuan yang melakukan pekerjaan.", [g("ذَهَبَتْ "), g("فَاطِمَةُ", true)], "فَاطِمَةُ", "Fatimah telah pergi",
+          [X("قَرَأَتْ عَائِشَةُ", "Aisyah telah membaca"), X("جَلَسَتْ خَدِيجَةُ", "Khadijah telah duduk"), X("كَتَبَتْ زَيْنَبُ", "Zainab telah menulis")]),
+        SG("3. Kata benda umum", "Kata benda biasa yang diawali ال.", [g("جَلَسَ "), g("الْوَلَدُ", true)], "الْوَلَدُ", "anak laki-laki itu telah duduk",
+          [X("ذَهَبَ الطَّالِبُ", "siswa itu telah pergi"), X("يَقْرَأُ الرَّجُلُ", "laki-laki itu sedang membaca"), X("تَجْلِسُ الْبِنْتُ", "anak perempuan itu sedang duduk")]),
+        SG("4. Profesi", "Nama pekerjaan seseorang, seperti guru dan dokter.", [g("يَكْتُبُ "), g("الْمُدَرِّسُ", true)], "الْمُدَرِّسُ", "guru itu sedang menulis",
+          [X("ذَهَبَ الطَّبِيبُ", "dokter itu telah pergi"), X("يَقْرَأُ الْمُعَلِّمُ", "guru itu sedang membaca"), X("جَلَسَ الْمُهَنْدِسُ", "insinyur itu telah duduk")]),
+      ],
+    },
+    {
+      kind: "signs", title: "Fa'il Mudzakkar dan Muannats",
+      intro: "Fa'il bisa laki-laki (mudzakkar) atau perempuan (muannats). Fa'il muannats biasanya berakhiran ة atau berupa nama perempuan.",
+      items: [
+        SG("1. Fa'il mudzakkar", "Laki-laki tanpa ة di akhirnya.", [g("جَلَسَ "), g("الْوَلَدُ", true)], "الْوَلَدُ", "anak laki-laki itu",
+          [X("الطَّالِبُ", "siswa"), X("الْمُدَرِّسُ", "guru laki-laki"), X("يُوسُفُ", "Yusuf")]),
+        SG("2. Fa'il muannats berakhiran ة", "Kata benda perempuan sering berakhiran ة.", [g("الطَّالِبَ"), g("ةُ", true)], "ةُ", "siswi",
+          [X("الْمُدَرِّسَةُ", "guru perempuan"), X("الطَّبِيبَةُ", "dokter perempuan"), X("الْمُعَلِّمَةُ", "guru perempuan")]),
+        SG("3. Nama perempuan", "Nama perempuan umumnya muannats, banyak yang berakhiran ة.", [g("فَاطِمَ"), g("ةُ", true)], "ةُ", "Fatimah",
+          [X("عَائِشَةُ", "Aisyah"), X("خَدِيجَةُ", "Khadijah"), X("مَرْيَمُ", "Maryam")]),
+      ],
+    },
+    {
+      kind: "signs", title: "Fa'il Berdasarkan Jumlahnya",
+      intro: "Fa'il bisa satu (mufrad), dua (mutsanna), atau banyak (jamak). Perhatikan bagian merah sebagai penandanya.",
+      items: [
+        SG("1. Mufrad (satu)", "Satu pelaku, tanpa tambahan akhiran jumlah.", [g("الطَّالِبُ", true)], "الطَّالِبُ", "seorang siswa",
+          [X("الْوَلَدُ", "seorang anak laki-laki"), X("الْمُعَلِّمُ", "seorang guru"), X("الطَّبِيبُ", "seorang dokter")]),
+        SG("2. Mutsanna (dua)", "Dua pelaku, berakhiran ـَانِ.", [g("الطَّالِبَ"), g("انِ", true)], "ـَانِ", "dua siswa",
+          [X("الْوَلَدَانِ", "dua anak laki-laki"), X("الْمُعَلِّمَانِ", "dua guru"), X("الطَّبِيبَانِ", "dua dokter")]),
+        SG("3. Jamak salim", "Banyak pelaku dengan akhiran ـُونَ (laki-laki) atau ـَاتُ (perempuan).", [g("الْمُعَلِّمُ"), g("ونَ", true)], "ـُونَ", "para guru",
+          [X("الطَّالِبُونَ", "para siswa"), X("الْمُدَرِّسُونَ", "para pengajar"), X("الطَّالِبَاتُ", "para siswi")]),
+        SG("4. Jamak taksir", "Banyak pelaku dengan bentuk kata yang berubah.", [g("الطُّلَّابُ", true)], "الطُّلَّابُ", "para siswa",
+          [X("الْأَوْلَادُ", "anak-anak laki-laki"), X("الْكُتَّابُ", "para penulis"), X("الْأَطْفَالُ", "anak-anak")]),
+      ],
+    },
+    {
+      kind: "verbal", title: "Contoh Berbagai Jenis Fa'il", showRoles: false,
+      intro: "Setiap kalimat berikut memiliki fa'il dengan jenis yang berbeda.",
+      items: [
+        V("ذَهَبَ", "telah pergi", "يُوسُفُ", "Yusuf", "Yusuf telah pergi", "Fa'il nama orang laki-laki (mudzakkar, mufrad)."),
+        V("ذَهَبَتْ", "telah pergi", "فَاطِمَةُ", "Fatimah", "Fatimah telah pergi", "Fa'il nama orang perempuan (muannats, mufrad)."),
+        V("جَلَسَ", "telah duduk", "الطَّالِبُ", "siswa itu", "Siswa itu telah duduk", "Fa'il kata benda umum (mudzakkar, mufrad)."),
+        V("كَتَبَ", "telah menulis", "الْمُدَرِّسُ", "guru itu", "Guru itu telah menulis pelajaran", "Fa'il profesi (mudzakkar, mufrad).", ["الدَّرْسَ", "pelajaran"]),
+        V("يَذْهَبُ", "sedang pergi", "الطَّالِبَانِ", "dua siswa itu", "Dua siswa itu sedang pergi", "Fa'il mutsanna (dua). Fi'il tetap tunggal."),
+        V("يَذْهَبُ", "sedang pergi", "الطُّلَّابُ", "para siswa itu", "Para siswa itu sedang pergi", "Fa'il jamak (banyak). Fi'il tetap tunggal."),
+      ],
+    },
+  ],
+  4: [
+    {
+      kind: "signs", title: "Tanda-Tanda Fi'il",
+      intro: "Fi'il dikenali dari bentuk awal dan akhir katanya. Perhatikan bagian merah sebagai penandanya.",
+      items: [
+        SG("1. Madhi: berakhiran fathah", "Fi'il madhi pada umumnya berakhiran fathah.", [g("كَتَ"), g("بَ", true)], "بَ", "telah menulis",
+          [X("ذَهَبَ", "telah pergi"), X("جَلَسَ", "telah duduk"), X("قَرَأَ", "telah membaca")]),
+        SG("2. Madhi untuk perempuan: tambah تْ", "Jika fa'il perempuan, fi'il madhi ditambah تْ di akhirnya.", [g("كَتَبَ"), g("تْ", true)], "تْ", "dia (perempuan) telah menulis",
+          [X("ذَهَبَتْ", "dia (perempuan) telah pergi"), X("جَلَسَتْ", "dia (perempuan) telah duduk"), X("قَرَأَتْ", "dia (perempuan) telah membaca")]),
+        SG("3. Mudhari': berawalan يَ", "Fi'il mudhari' diawali huruf mudhara'ah, misalnya يَ untuk laki-laki.", [g("يَ", true), g("كْتُبُ")], "يَ", "sedang menulis",
+          [X("يَذْهَبُ", "sedang pergi"), X("يَجْلِسُ", "sedang duduk"), X("يَقْرَأُ", "sedang membaca")]),
+        SG("4. Mudhari' untuk perempuan: berawalan تَ", "Untuk fa'il perempuan, huruf depan mudhari' diganti تَ.", [g("تَ", true), g("كْتُبُ")], "تَ", "dia (perempuan) sedang menulis",
+          [X("تَذْهَبُ", "dia (perempuan) sedang pergi"), X("تَجْلِسُ", "dia (perempuan) sedang duduk"), X("تَقْرَأُ", "dia (perempuan) sedang membaca")]),
+      ],
+    },
+    {
+      kind: "signs", title: "Tanda-Tanda Fa'il",
+      intro: "Fa'il dikenali dari jenis kata, letak, dan harakat akhirnya. Perhatikan bagian merah.",
+      items: [
+        SG("1. Berupa isim", "Fa'il adalah nama atau kata benda, bukan kata kerja.", [g("كَتَبَ "), g("أَحْمَدُ", true)], "أَحْمَدُ", "Ahmad telah menulis",
+          [X("ذَهَبَ الطَّالِبُ", "siswa itu telah pergi"), X("يَقْرَأُ الْوَلَدُ", "anak itu sedang membaca"), X("جَلَسَتْ فَاطِمَةُ", "Fatimah telah duduk")]),
+        SG("2. Letaknya setelah fi'il", "Fi'il berada di depan, lalu fa'il menyusul di belakangnya.", [g("ذَهَبَ "), g("الطَّالِبُ", true)], "الطَّالِبُ", "siswa itu telah pergi",
+          [X("يَكْتُبُ الْمُدَرِّسُ", "guru itu sedang menulis"), X("جَلَسَ الْوَلَدُ", "anak itu telah duduk"), X("قَرَأَتْ عَائِشَةُ", "Aisyah telah membaca")]),
+        SG("3. Marfu': berakhiran dhammah", "Fa'il dibaca dhammah (ـُ) di akhir kata.", [g("أَحْمَ"), g("دُ", true)], "دُ", "Ahmad",
+          [X("جَلَسَ الْوَلَدُ", "anak itu telah duduk"), X("ذَهَبَ الطَّالِبُ", "siswa itu telah pergi"), X("يَكْتُبُ الْمُدَرِّسُ", "guru itu sedang menulis")]),
+        SG("4. Marfu': tanwin dhammah", "Fa'il nakirah (tanpa ال) dibaca tanwin dhammah (ـٌ).", [g("رَجُ"), g("لٌ", true)], "لٌ", "seorang laki-laki",
+          [X("جَلَسَ رَجُلٌ", "seorang laki-laki telah duduk"), X("ذَهَبَ وَلَدٌ", "seorang anak telah pergi"), X("قَرَأَ طَالِبٌ", "seorang siswa telah membaca")]),
+      ],
+    },
+    {
+      kind: "verbal", title: "Contoh: Mengenali Fi'il dan Fa'il", showRoles: false,
+      intro: "Temukan tanda fi'il dan tanda fa'il pada setiap kalimat.",
+      items: [
+        V("كَتَبَ", "telah menulis", "أَحْمَدُ", "Ahmad", "Ahmad telah menulis", "Fi'il madhi berakhiran fathah. Fa'il isim marfu' (dhammah)."),
+        V("كَتَبَتْ", "telah menulis", "زَيْنَبُ", "Zainab", "Zainab telah menulis", "Fi'il madhi ditambah تْ karena fa'il perempuan. Fa'il marfu'."),
+        V("يَقْرَأُ", "sedang membaca", "الْوَلَدُ", "anak itu", "Anak itu sedang membaca", "Fi'il mudhari' berawalan يَ. Fa'il isim marfu' (dhammah)."),
+        V("تَقْرَأُ", "sedang membaca", "الْبِنْتُ", "anak perempuan itu", "Anak perempuan itu sedang membaca", "Fi'il mudhari' berawalan تَ karena fa'il perempuan."),
+        V("جَلَسَ", "telah duduk", "رَجُلٌ", "seorang laki-laki", "Seorang laki-laki telah duduk", "Fa'il nakirah dibaca tanwin dhammah."),
+        V("ذَهَبَ", "telah pergi", "الطَّالِبُ", "siswa itu", "Siswa itu telah pergi", "Fa'il berada setelah fi'il dan marfu' (dhammah)."),
+      ],
+    },
+  ],
+  5: [
+    {
+      kind: "signs", title: "I'rab 1: Fa'il Selalu Marfu'",
+      intro: "I'rab fa'il adalah rafa' (marfu'). Pada kata tunggal dan jamak taksir, tandanya dhammah atau tanwin dhammah. Fa'il tidak boleh berharakat fathah atau kasrah.",
+      items: [
+        SG("1. Fa'il berakhiran dhammah", "Fa'il ma'rifat dibaca dhammah (ـُ) di akhir kata.", [g("جَلَسَ الْوَلَ"), g("دُ", true)], "دُ", "anak laki-laki itu telah duduk",
+          [X("ذَهَبَ الطَّالِبُ", "siswa itu telah pergi"), X("يَشْرَبُ الْأُسْتَاذُ الشَّايَ", "guru itu sedang minum teh"), X("كَتَبَ الْمُدَرِّسُ", "guru itu telah menulis")]),
+        SG("2. Fa'il nakirah bertanwin dhammah", "Fa'il tanpa ال dibaca tanwin dhammah (ـٌ).", [g("جَلَسَ رَجُ"), g("لٌ", true)], "لٌ", "seorang laki-laki telah duduk",
+          [X("ذَهَبَ وَلَدٌ", "seorang anak telah pergi"), X("قَرَأَ طَالِبٌ", "seorang siswa telah membaca"), X("يَكْتُبُ مُدَرِّسٌ", "seorang guru sedang menulis")]),
+        SG("3. Jamak taksir juga dhammah", "Fa'il jamak taksir tetap dibaca dhammah di akhir kata.", [g("ذَهَبَ الطُّلَّا"), g("بُ", true)], "بُ", "para siswa telah pergi",
+          [X("يَذْهَبُ الْأَوْلَادُ", "anak-anak sedang pergi"), X("جَلَسَ الْأَطْفَالُ", "anak-anak telah duduk"), X("كَتَبَ الْكُتَّابُ", "para penulis telah menulis")]),
+        SG("4. Bukan fathah atau kasrah", "Fa'il tidak boleh diakhiri fathah atau kasrah. Yang benar الْوَلَدُ, bukan الْوَلَدَ atau الْوَلَدِ.", [g("الْوَلَ"), g("دُ", true)], "دُ", "benar: dhammah",
+          [X("يَشْرَبُ الْأُسْتَاذُ", "guru itu sedang minum (benar)"), X("جَلَسَ مُحَمَّدٌ", "Muhammad telah duduk (benar)"), X("ذَهَبَ الرَّجُلُ", "laki-laki itu telah pergi (benar)")]),
+      ],
+    },
+    {
+      kind: "signs", title: "I'rab 2: Fi'il Mengikuti Jenis Fa'il",
+      intro: "Bentuk fi'il harus sesuai dengan jenis fa'il. Fa'il laki-laki memakai bentuk dasar fi'il. Fa'il perempuan memakai fi'il yang ditambah tanda perempuan.",
+      items: [
+        SG("1. Madhi, fa'il laki-laki", "Gunakan bentuk dasar fi'il madhi.", [g("قَرَأَ", true), g(" أَحْمَدُ")], "قَرَأَ", "Ahmad telah membaca",
+          [X("ذَهَبَ الطَّالِبُ", "siswa itu telah pergi"), X("جَلَسَ الْوَلَدُ", "anak itu telah duduk"), X("كَتَبَ التِّلْمِيذُ", "siswa itu telah menulis")]),
+        SG("2. Madhi, fa'il perempuan", "Tambahkan تْ di akhir fi'il madhi.", [g("قَرَأَ"), g("تْ", true), g(" عَائِشَةُ")], "تْ", "Aisyah telah membaca",
+          [X("ذَهَبَتْ فَاطِمَةُ", "Fatimah telah pergi"), X("جَلَسَتِ الْبِنْتُ", "anak perempuan itu telah duduk"), X("كَتَبَتِ التِّلْمِيذَةُ", "siswi itu telah menulis")]),
+        SG("3. Mudhari', fa'il laki-laki", "Fi'il mudhari' berawalan يَ.", [g("يَ", true), g("قْرَأُ أَحْمَدُ")], "يَ", "Ahmad sedang membaca",
+          [X("يَذْهَبُ الطَّالِبُ", "siswa itu sedang pergi"), X("يَجْلِسُ الْوَلَدُ", "anak itu sedang duduk"), X("يَكْتُبُ التِّلْمِيذُ", "siswa itu sedang menulis")]),
+        SG("4. Mudhari', fa'il perempuan", "Huruf depan mudhari' diganti تَ.", [g("تَ", true), g("قْرَأُ عَائِشَةُ")], "تَ", "Aisyah sedang membaca",
+          [X("تَذْهَبُ فَاطِمَةُ", "Fatimah sedang pergi"), X("تَجْلِسُ الْبِنْتُ", "anak perempuan itu sedang duduk"), X("تَكْتُبُ التِّلْمِيذَةُ", "siswi itu sedang menulis")]),
+      ],
+    },
+    {
+      kind: "signs", title: "I'rab 3: Fi'il Tetap Tunggal",
+      intro: "Jika fa'il disebutkan secara jelas, fi'il di awal kalimat tetap tunggal (mufrad), meskipun fa'il-nya dua atau banyak. Jenis kelaminnya tetap mengikuti fa'il.",
+      items: [
+        SG("1. Fa'il satu", "Fi'il tunggal untuk satu pelaku.", [g("يَذْهَبُ", true), g(" الطَّالِبُ")], "يَذْهَبُ", "seorang siswa sedang pergi",
+          [X("يَقْرَأُ الْوَلَدُ", "seorang anak sedang membaca"), X("يَكْتُبُ الْمُدَرِّسُ", "seorang guru sedang menulis"), X("يَجْلِسُ الرَّجُلُ", "seorang laki-laki sedang duduk")]),
+        SG("2. Fa'il dua", "Fi'il tetap يَذْهَبُ, bukan يَذْهَبَانِ.", [g("يَذْهَبُ", true), g(" الطَّالِبَانِ")], "يَذْهَبُ", "dua siswa sedang pergi",
+          [X("يَقْرَأُ الْوَلَدَانِ", "dua anak sedang membaca"), X("جَلَسَ الرَّجُلَانِ", "dua laki-laki telah duduk"), X("كَتَبَ الْمُدَرِّسَانِ", "dua guru telah menulis")]),
+        SG("3. Fa'il banyak", "Fi'il tetap يَذْهَبُ, bukan يَذْهَبُونَ.", [g("يَذْهَبُ", true), g(" الطُّلَّابُ")], "يَذْهَبُ", "para siswa sedang pergi",
+          [X("يَقْرَأُ الْأَوْلَادُ", "anak-anak sedang membaca"), X("جَلَسَ الرِّجَالُ", "para laki-laki telah duduk"), X("كَتَبَ الْكُتَّابُ", "para penulis telah menulis")]),
+        SG("4. Fa'il perempuan banyak", "Fi'il tetap tunggal dan muannats: تَذْهَبُ atau ذَهَبَتْ.", [g("تَذْهَبُ", true), g(" الطَّالِبَاتُ")], "تَذْهَبُ", "para siswi sedang pergi",
+          [X("ذَهَبَتِ الطَّالِبَاتُ", "para siswi telah pergi"), X("تَقْرَأُ الْبَنَاتُ", "anak-anak perempuan sedang membaca"), X("جَلَسَتِ الْمُعَلِّمَاتُ", "para guru perempuan telah duduk")]),
+      ],
+    },
+    {
+      kind: "recap", title: "Rangkuman Pos 5: I'rab Fi'il dan Fa'il",
+      intro: "Ingat empat kaidah berikut setiap kali menyusun jumlah fi'liyah.",
+      points: [
+        { head: "1. Urutan: fi'il lebih dulu", text: "Jumlah fi'liyah diawali fi'il (kata kerja), lalu fa'il (pelaku), dan objek bila ada.", examples: [X("كَتَبَ أَحْمَدُ", "Ahmad telah menulis")] },
+        { head: "2. Fa'il marfu'", text: "Fa'il berupa isim dan harakat akhirnya dhammah atau tanwin dhammah, bukan fathah atau kasrah.", examples: [X("يَشْرَبُ الْأُسْتَاذُ الشَّايَ", "guru itu sedang minum teh")] },
+        { head: "3. Fi'il mengikuti jenis fa'il", text: "Fa'il perempuan: madhi ditambah تْ, mudhari' berawalan تَ. Fa'il laki-laki memakai bentuk dasar.", examples: [X("قَرَأَتْ عَائِشَةُ", "Aisyah telah membaca"), X("تَقْرَأُ عَائِشَةُ", "Aisyah sedang membaca")] },
+        { head: "4. Fi'il tetap tunggal", text: "Meskipun fa'il dua atau banyak, fi'il di awal kalimat tetap tunggal.", examples: [X("يَذْهَبُ الطَّالِبَانِ", "dua siswa sedang pergi"), X("يَذْهَبُ الطُّلَّابُ", "para siswa sedang pergi")] },
+      ],
+      tip: "Rumusnya: fi'il dulu, fa'il marfu', fi'il ikut jenis fa'il, dan fi'il tetap tunggal.",
+    },
+  ],
+};
+
+export const fiilfailSummaryRows = [
+  { aspect: "Arti", a: "Kata kerja (predikat)", b: "Pelaku (subjek)" },
+  { aspect: "Jenis kata", a: "Madhi, mudhari', dan amr", b: "Isim: nama orang, kata benda, profesi" },
+  { aspect: "Letak", a: "Di awal kalimat", b: "Setelah fi'il" },
+  { aspect: "Tanda", a: "Madhi berakhiran fathah; mudhari' berawalan أ ن ي ت", b: "Rafa': dhammah atau tanwin dhammah" },
+  { aspect: "Kesesuaian", a: "Mengikuti jenis fa'il (madhi + تْ, mudhari' berawalan تَ) dan tetap tunggal", b: "Mudzakkar atau muannats; mufrad, mutsanna, jamak" },
+  { aspect: "Contoh", a: "كَتَبَ (telah menulis)", b: "أَحْمَدُ (Ahmad)" },
+];
+
+/* ============================================================
    DAFTAR MATERI (halaman Kumpulan Materi)
    ============================================================ */
-export type MateriId = "mubtada" | "isimfiil";
+export type MateriId = "mubtada" | "isimfiil" | "fiilfail";
 export type Materi = {
   id: MateriId; no: string; arabic: string; title: string;
   adventure: string; mapSub: string; bubble: string; // teks pada peta
@@ -360,6 +646,7 @@ export type Materi = {
   summary: { title: string; head: [string, string]; rows: { aspect: string; a: string; b: string }[] };
   help: { b: string; t: string }[]; // langkah 3-5 pada jendela Cara Bermain
   sidekick: string; // keterangan tombol Ringkasan Materi
+  line?: string; // keterangan singkat pada kartu Kumpulan Materi yang digambar ulang
 };
 
 export const materiList: Materi[] = [
@@ -388,6 +675,19 @@ export const materiList: Materi[] = [
       { b: "Pos 5: tantang dirimu.", t: "Soal akhir yang lebih sulit dari pos-pos sebelumnya." },
     ],
     sidekick: "Mubtada' dan khabar yang sudah kamu pelajari",
+  },
+  {
+    id: "fiilfail", no: "03", arabic: "الْفِعْلُ وَالْفَاعِلُ", title: "Fi'il dan Fa'il", line: "Memahami kalimat verbal (jumlah fi'liyah).",
+    adventure: "Fi'il dan Fa'il", mapSub: "الْفِعْلُ وَالْفَاعِلُ",
+    bubble: "Ayo jelajahi pasar malam dan selesaikan misi untuk belajar fi'il dan fa'il!",
+    positions: fiilfailPositions, slides: fiilfailSlides,
+    summary: { title: "Ringkasan Fi'il dan Fa'il", head: ["Fi'il", "Fa'il"], rows: fiilfailSummaryRows },
+    help: [
+      { b: "Pos 1 sampai 5: baca materi.", t: "Pelajari pengertian, jenis fi'il, jenis fa'il, tanda-tandanya, dan i'rab, lalu kerjakan soal evaluasi." },
+      { b: "Lihat kunci jawaban.", t: "Setiap pos menampilkan jawabanmu, jawaban yang benar, dan alasannya." },
+      { b: "Pos 6: lihat hasil latihanmu.", t: "Skor setiap pos dan nilai akhir ada di pos terakhir." },
+    ],
+    sidekick: "Fi'il dan fa'il yang sudah kamu pelajari",
   },
 ];
 

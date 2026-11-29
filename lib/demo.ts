@@ -18,7 +18,7 @@ export function makeDemoReport(): ReportRow[] {
     const skill = 0.45 + rnd() * 0.5;
     const tries = 1 + Math.floor(rnd() * 3);
     // semua murid contoh mengerjakan Isim dan Fi'il; sebagian juga mengerjakan Mubtada' dan Khabar
-    const materiList: MateriKey[] = rnd() < 0.6 ? ["isimfiil", "mubtada"] : ["isimfiil"];
+    const materiList: MateriKey[] = ["isimfiil", ...(rnd() < 0.6 ? (["mubtada"] as MateriKey[]) : []), ...(rnd() < 0.35 ? (["fiilfail"] as MateriKey[]) : [])];
     for (const materi of materiList) for (let t = 0; t < tries; t++) {
       const questions = questionsOf(materi);
       const boost = t * 0.07;

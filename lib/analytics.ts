@@ -6,28 +6,30 @@ export type Tally = { correct: number; total: number; percent: number | null };
 type Category = Question["category"];
 
 export const POS_IDS = [1, 2, 3, 4, 5] as const;
-export const MATERI_KEYS: MateriKey[] = ["mubtada", "isimfiil"];
-export const MATERI_LABEL: Record<MateriKey, string> = { mubtada: "Mubtada' dan Khabar", isimfiil: "Isim dan Fi'il" };
+export const MATERI_KEYS: MateriKey[] = ["isimfiil", "mubtada", "fiilfail"];
+export const MATERI_LABEL: Record<MateriKey, string> = { mubtada: "Mubtada' dan Khabar", isimfiil: "Isim dan Fi'il", fiilfail: "Fi'il dan Fa'il" };
 
 const NAMES_ISIMFIIL: Record<number, string> = { 1: "Rumah Isim", 2: "Rumah Fi'il", 3: "Balai Peta Konsep", 4: "Kantor Detektif", 5: "Taman Tantangan" };
 const NAMES_MUBTADA: Record<number, string> = { 1: "Jumlah Ismiyah", 2: "Definisi", 3: "Syarat", 4: "Ketentuan", 5: "Pos Tantangan" };
-export const POS_NAMES_OF: Record<MateriKey, Record<number, string>> = { isimfiil: NAMES_ISIMFIIL, mubtada: NAMES_MUBTADA };
+const NAMES_FIILFAIL: Record<number, string> = { 1: "Pengertian", 2: "Jenis Fi'il", 3: "Jenis Fa'il", 4: "Tanda-Tanda", 5: "I'rab" };
+export const POS_NAMES_OF: Record<MateriKey, Record<number, string>> = { isimfiil: NAMES_ISIMFIIL, mubtada: NAMES_MUBTADA, fiilfail: NAMES_FIILFAIL };
 // Dipertahankan agar kode lama tetap bekerja (materi Isim dan Fi'il).
 export const POS_NAMES = NAMES_ISIMFIIL;
 export const POS_COLORS: Record<number, string> = { 1: "#f5a623", 2: "#1e88e5", 3: "#8e44ad", 4: "#e03a5a", 5: "#00a38c" };
 
 export const CATEGORY_LABELS: Record<Category, string> = {
   isim: "Mengenali isim", fiil: "Mengenali fi'il", beda: "Membedakan isim dan fi'il", campuran: "Analisis kalimat",
-  ismiyah: "Memahami jumlah ismiyah", definisi: "Mengenali mubtada' dan khabar", syarat: "Memahami syarat", implikasi: "Memahami ketentuan mubtada' dan khabar",
+  ismiyah: "Memahami jumlah ismiyah", definisi: "Mengenali mubtada' dan khabar", syarat: "Memahami syarat", pengertian: "Memahami pengertian", jenisfiil: "Mengenali jenis fi'il", jenisfail: "Mengenali jenis fa'il", tanda: "Mengenali tanda fi'il dan fa'il", irab: "Memahami i'rab dan kesesuaian", implikasi: "Memahami ketentuan mubtada' dan khabar",
 };
 // Kategori tiap materi, berurutan sesuai pos.
 export const CATEGORIES_OF: Record<MateriKey, Category[]> = {
   isimfiil: ["isim", "fiil", "beda", "campuran"],
   mubtada: ["ismiyah", "definisi", "syarat", "implikasi", "campuran"],
+  fiilfail: ["pengertian", "jenisfiil", "jenisfail", "tanda", "irab"],
 };
 // pos yang paling cocok untuk mengulang tiap kategori
 export const CATEGORY_POS: Record<Category, number> = {
-  isim: 1, fiil: 2, beda: 3, campuran: 4, ismiyah: 1, definisi: 2, syarat: 3, implikasi: 4,
+  isim: 1, fiil: 2, beda: 3, campuran: 4, ismiyah: 1, definisi: 2, syarat: 3, implikasi: 4, pengertian: 1, jenisfiil: 2, jenisfail: 3, tanda: 4, irab: 5,
 };
 // "campuran" pada materi Mubtada' ada di Pos 5, pada Isim dan Fi'il di Pos 4.
 export const categoryPos = (materi: MateriKey, c: Category): number => (materi === "mubtada" && c === "campuran" ? 5 : CATEGORY_POS[c]);
@@ -35,7 +37,7 @@ export const DEFAULT_KKM = 75;
 
 export const questionById = new Map(questions.map((q) => [q.id, q]));
 export const posOfQuestion = (id: string): number => Number(id.slice(1, id.indexOf("-")));
-export const materiOfQuestion = (id: string): MateriKey => questionById.get(id)?.materi ?? (id.startsWith("m") ? "mubtada" : "isimfiil");
+export const materiOfQuestion = (id: string): MateriKey => questionById.get(id)?.materi ?? (id.startsWith("m") ? "mubtada" : id.startsWith("f") ? "fiilfail" : "isimfiil");
 export const questionsInPos = (pos: number, materi: MateriKey = "isimfiil") => questionsOf(materi).filter((q) => q.position === pos).length;
 // Satu percobaan selalu berisi soal dari satu materi.
 export const materiOfAttempt = (a: { answers: AnswerRow[] }): MateriKey => (a.answers[0] ? materiOfQuestion(a.answers[0].question_id) : "isimfiil");

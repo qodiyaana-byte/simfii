@@ -19,6 +19,7 @@ export type MapLayout = {
   mode: "pills" | "badges";
   pos: Record<number, PosLayout>;
   // elemen yang digambar ulang di atas tulisan bawaan gambar
+  labelSq?: boolean; // label bawaan berbentuk papan (sudut membulat kecil), bukan pil
   plate?: boolean; // judul materi memakai papan kayu terang (menimpa papan bawaan gambar)
   title?: Rect; bubble?: Rect; progress?: Rect; summary?: Rect;
   // area klik transparan di atas tombol bawaan gambar
@@ -63,31 +64,49 @@ const mubtada: MapLayout = {
   nav: { home: [90, 1098, 285, 84], materi: [398, 1098, 250, 84], peta: [665, 1098, 275, 84], profil: [968, 1098, 265, 84] },
 };
 
+/* Peta Fi'il dan Fa'il (Pasar Malam): /images/peta-fiilfail.jpg (1254 x 1254). Judul, label pos, dan tombol Kumpulan Materi memakai tulisan bawaan gambar. */
+const fiilfail: MapLayout = {
+  w: 1254, h: 1254, img: "/images/peta-fiilfail.jpg", alt: "Peta pasar malam Fi'il dan Fa'il", mode: "badges", labelSq: true,
+  pos: {
+    1: { hit: box(75, 240, 265, 240), badge: { x: 136, y: 374 }, label: box(128, 367, 177, 68) },
+    2: { hit: box(565, 300, 260, 240), badge: { x: 630, y: 425 }, label: box(622, 418, 158, 67) },
+    3: { hit: box(940, 430, 250, 265), badge: { x: 993, y: 566 }, label: box(985, 558, 160, 74) },
+    4: { hit: box(95, 590, 270, 250), badge: { x: 148, y: 711 }, label: box(140, 703, 180, 75) },
+    5: { hit: box(505, 690, 290, 255), badge: { x: 581, y: 808 }, label: box(573, 800, 172, 75) },
+    6: { hit: box(905, 780, 265, 240), badge: { x: 976, y: 896 }, label: box(968, 888, 162, 74) },
+  },
+  bubble: [512, 30, 402, 126], progress: [936, 20, 224, 114], summary: [16, 998, 366, 116],
+  help: [1170, 26, 76, 74], back: [944, 138, 296, 70], next: [1020, 1016, 222, 108],
+  nav: { home: [92, 1138, 265, 84], materi: [388, 1138, 235, 84], peta: [660, 1138, 235, 84], profil: [945, 1138, 235, 84] },
+};
+
 /* Halaman Kumpulan Materi: /images/kumpulan-materi.jpg (1024 x 1536) */
 export const HUB = {
   w: 1024, h: 1536, img: "/images/kumpulan-materi.jpg",
   cards: {
     isimfiil: { card: [35, 528, 955, 255] as Rect, button: [720, 598, 254, 98] as Rect, progress: [724, 716, 248, 40] as Rect },
     mubtada: { card: [35, 822, 955, 255] as Rect, button: [720, 893, 254, 98] as Rect, progress: [724, 1010, 248, 40] as Rect },
-  } as Record<MateriId, { card: Rect; button: Rect; progress: Rect }>,
+  } as Partial<Record<MateriId, { card: Rect; button: Rect; progress: Rect }>>,
+  // kartu yang digambar ulang sepenuhnya (menimpa kartu "Materi Selanjutnya" bawaan gambar)
+  extra: { fiilfail: [35, 1108, 955, 186] as Rect } as Partial<Record<MateriId, Rect>>,
   // menutup baris keterangan bawaan kartu Mubtada' agar diganti الْجُمْلَةُ الاِسْمِيَّةُ
   mubtadaLine: [366, 986, 340, 64] as Rect,
   // papan sapaan di kiri atas (menimpa tulisan bawaan gambar)
   welcome: [172, 22, 218, 94] as Rect,
   // judul Arab pada kartu (menimpa tulisan bawaan gambar)
-  titles: { isimfiil: [366, 543, 300, 90] as Rect, mubtada: [366, 840, 300, 90] as Rect } as Record<MateriId, Rect>,
+  titles: { isimfiil: [366, 543, 300, 90] as Rect, mubtada: [366, 840, 300, 90] as Rect } as Partial<Record<MateriId, Rect>>,
   // tulisan Arab pada ilustrasi buku dan papan tulis (menimpa tulisan bawaan gambar)
   art: {
     isimfiil: { rect: [158, 596, 118, 122] as Rect, rot: -9, bg: "linear-gradient(135deg,#2c84de,#1f7ad6)" },
     mubtada: { rect: [128, 900, 120, 128] as Rect, rot: -3, bg: "linear-gradient(135deg,#2b3a4d,#2a3f52)" },
-  } as Record<MateriId, { rect: Rect; rot: number; bg: string }>,
+  } as Partial<Record<MateriId, { rect: Rect; rot: number; bg: string }>>,
   nav: {
     top: { home: [440, 24, 112, 76] as Rect, materi: [565, 24, 120, 76] as Rect, peta: [700, 24, 125, 76] as Rect, profil: [855, 24, 115, 76] as Rect },
     bottom: { home: [60, 1452, 175, 72] as Rect, materi: [310, 1452, 160, 72] as Rect, peta: [570, 1452, 165, 72] as Rect, profil: [815, 1452, 150, 72] as Rect },
   },
 };
 
-export const mapLayouts: Record<MateriId, MapLayout> = { isimfiil, mubtada };
+export const mapLayouts: Record<MateriId, MapLayout> = { isimfiil, mubtada, fiilfail };
 
 // Persen terhadap gambar; dipakai untuk ukuran dan letak elemen.
 export const pctBox = (b: Box, w: number, h: number) => ({
