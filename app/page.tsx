@@ -39,9 +39,9 @@ function FiilFailArt() {
       <rect x="40" y="150" width="9" height="30" rx="3" fill="#a35f1c" /><rect x="181" y="150" width="9" height="30" rx="3" fill="#a35f1c" />
       <rect x="18" y="14" width="194" height="140" rx="12" fill="#e08a1e" stroke="#9a5a12" strokeWidth="3" />
       <rect x="28" y="24" width="174" height="118" rx="7" fill="#fffdf6" />
-      <text x="115" y="72" textAnchor="middle" direction="rtl" className="ar ar-bold" fontSize="46" fill="#e0407f">الْفِعْلُ</text>
+      <text x="115" y="72" textAnchor="middle" direction="rtl" className="ar ar-bold" style={{ fontSize: 46 }} fill="#e0407f">الْفِعْلُ</text>
       <text x="115" y="98" textAnchor="middle" fontSize="28" fontWeight="900" fill="#8b95a3">+</text>
-      <text x="115" y="136" textAnchor="middle" direction="rtl" className="ar ar-bold" fontSize="46" fill="#1e6fd0">الْفَاعِلُ</text>
+      <text x="115" y="136" textAnchor="middle" direction="rtl" className="ar ar-bold" style={{ fontSize: 46 }} fill="#1e6fd0">الْفَاعِلُ</text>
       <rect x="18" y="146" width="194" height="12" rx="4" fill="#c9771a" />
       <rect x="150" y="141" width="34" height="7" rx="3" fill="#e0407f" />
     </g>
@@ -271,7 +271,7 @@ export default function Page() {
       };
       const labels = { home: "Beranda", materi: "Materi", peta: "Peta Misi", profil: "Profil" } as const;
       return <section className="hub-screen">
-        <div className="hub-board" style={{ "--k": 1536 / HUB.w } as CSSProperties}>
+        <div className="hub-board" style={{ "--k": 1536 / HUB.w, aspectRatio: `${HUB.w} / ${HUB.h}` } as CSSProperties}>
           <img className="hub-img" src={HUB.img} alt="Kumpulan Materi: Isim dan Fi'il, Mubtada' dan Khabar, serta Fi'il dan Fa'il" draggable={false} />
           <div className="map-overlay">
             {(["home", "materi", "peta", "profil"] as const).flatMap((k) => [

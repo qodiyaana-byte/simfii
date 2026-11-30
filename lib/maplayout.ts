@@ -82,13 +82,13 @@ const fiilfail: MapLayout = {
 
 /* Halaman Kumpulan Materi: /images/kumpulan-materi.jpg (1024 x 1536) */
 export const HUB = {
-  w: 1024, h: 1536, img: "/images/kumpulan-materi.jpg",
+  w: 1024, h: 1626, img: "/images/kumpulan-materi.jpg", // tinggi 1626 = gambar asli 1536 + 90 px ruang tambahan di bawah kartu Materi 02
   cards: {
     isimfiil: { card: [35, 528, 955, 255] as Rect, button: [720, 598, 254, 98] as Rect, progress: [724, 716, 248, 40] as Rect },
     mubtada: { card: [35, 822, 955, 255] as Rect, button: [720, 893, 254, 98] as Rect, progress: [724, 1010, 248, 40] as Rect },
   } as Partial<Record<MateriId, { card: Rect; button: Rect; progress: Rect }>>,
   // kartu yang digambar ulang sepenuhnya (menimpa kartu "Materi Selanjutnya" bawaan gambar)
-  extra: { fiilfail: [35, 1088, 955, 212] as Rect } as Partial<Record<MateriId, Rect>>,
+  extra: { fiilfail: [35, 1106, 955, 255] as Rect } as Partial<Record<MateriId, Rect>>,
   // menutup baris keterangan bawaan kartu Mubtada' agar diganti الْجُمْلَةُ الاِسْمِيَّةُ
   mubtadaLine: [366, 986, 340, 64] as Rect,
   // papan sapaan di kiri atas (menimpa tulisan bawaan gambar)
@@ -104,7 +104,7 @@ export const HUB = {
   } as Partial<Record<MateriId, { rect: Rect; rot: number; bg: string }>>,
   nav: {
     top: { home: [440, 24, 112, 76] as Rect, materi: [565, 24, 120, 76] as Rect, peta: [700, 24, 125, 76] as Rect, profil: [855, 24, 115, 76] as Rect },
-    bottom: { home: [60, 1452, 175, 72] as Rect, materi: [310, 1452, 160, 72] as Rect, peta: [570, 1452, 165, 72] as Rect, profil: [815, 1452, 150, 72] as Rect },
+    bottom: { home: [60, 1542, 175, 72] as Rect, materi: [310, 1542, 160, 72] as Rect, peta: [570, 1542, 165, 72] as Rect, profil: [815, 1542, 150, 72] as Rect },
   },
 };
 
