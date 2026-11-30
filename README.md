@@ -1,4 +1,4 @@
-# Nahwu Quest: Media Belajar Nahwu
+# Simfii: Media Belajar Nahwu
 
 Media pembelajaran bahasa Arab kelas VII. Setelah masuk, murid memilih materi di halaman **Kumpulan Materi**, lalu menjelajahi enam pos petualangan pada peta desa. Materi yang tersedia: **Isim dan Fi'il**, **Mubtada' dan Khabar** (الْجُمْلَةُ الاِسْمِيَّةُ), dan **Fi'il dan Fa'il** (الْجُمْلَةُ الْفِعْلِيَّةُ).
 
@@ -100,6 +100,3 @@ Soal memakai id `f1-01` dst. Dashboard murid dan guru memisahkan nilai ketiga ma
 
 Judul Arab tebal (misalnya أَهْلًا وَسَهْلًا dan judul materi) memakai kelas `.ar-bold` di `app/globals.css`. Urutan font: **Tinta Arabic** (NamelaType, berbayar), lalu **Marhey** (Google Fonts, gratis, studio yang sama), lalu Cairo. Untuk memakai Tinta Arabic, beli lisensinya lalu simpan file Bold-nya sebagai `public/fonts/TintaArabic-Bold.otf`; tanpa file itu aplikasi otomatis memakai Marhey.
 
-## Judul beranda
-
-Tulisan "Nahwu Quest" di beranda memakai font tulisan tangan **Kaushan Script** (Google Fonts), diatur pada kelas `.ht-main` di `app/globals.css`. Untuk mengganti font, ubah nama font pada aturan itu dan pada baris `@import` di bagian atas berkas.

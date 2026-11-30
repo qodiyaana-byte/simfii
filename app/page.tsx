@@ -235,16 +235,14 @@ export default function Page() {
   const imageScreen = screen === "home" || screen === "map" || screen === "materi";
   const topbar = (
     <header className="topbar">
-      <button className="brand" onClick={goHome}><span className="brand-mark">🕵️</span><span><b>Nahwu Quest</b><small>Belajar Nahwu</small></span></button>
+      <button className="brand" onClick={goHome}><span className="brand-mark">🕵️</span><span><b>Simfii</b><small>اِسْمٌ وَفِعْلٌ</small></span></button>
       <nav><button className={screen === "materi" ? "on" : ""} onClick={goHome}>{player ? "📚 Kumpulan Materi" : "Beranda"}</button>{player && <button onClick={() => openDashboard("materi")}>📊 Dashboard</button>}<a href="/guru">Ruang Guru</a></nav>
     </header>
   );
   const body = (
     <div key={screen} className={`screen-enter screen-${screen}`}>
     {screen === "home" && <><section className={`home-stage ${zoom ? "zooming" : ""}`}>
-      <div className="home-scene" style={stageStyle}><img className="home-img" src="/images/halaman-awal.jpg" alt="Nahwu Quest: ayo jelajahi dunia Bahasa Arab dengan cara yang menyenangkan" draggable={false} />
-        <div className="home-title"><span className="ht-main">Nahwu<br />Quest</span></div>
-        <div className="home-sub"><span>Ayo jelajahi dunia Bahasa Arab</span><span>dengan cara yang menyenangkan!</span></div></div>
+      <div className="home-scene" style={stageStyle}><img className="home-img" src="/images/halaman-awal.jpg" alt="Simfii: ayo jelajahi dunia Bahasa Arab dan pahami perbedaan antara isim dan fi'il" draggable={false} /></div>
       <button className="hs hs-start" aria-label="Mulai Petualangan" onClick={() => zoomThen(70, 72, () => setScreen(player ? "materi" : "identity"))} />
       <button className="hs hs-q" aria-label="Cara Bermain" onClick={() => setShowHelp(true)}>?</button>
       <button className="hs hs-help" onClick={() => setShowHelp(true)}><span className="hh-icon">📖</span><b>Cara Bermain</b><i>→</i></button>
