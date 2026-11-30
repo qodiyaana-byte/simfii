@@ -31,6 +31,25 @@ function Segs({ segs }: { segs: Seg[] }) {
   return <span className="ar big" dir="rtl">{segs.map((s, i) => <span key={i} className={s.hl ? "hl" : "base"}>{s.t}</span>)}</span>;
 }
 
+// Ilustrasi sampul Materi 03: papan tulis putih bertuliskan fi'il + fa'il (sejajar dengan buku dan papan tulis pada materi lain).
+function FiilFailArt() {
+  return <svg viewBox="0 0 230 190" role="img" aria-label="Papan tulis fi'il dan fa'il" className="hn-svg">
+    <ellipse cx="108" cy="150" rx="104" ry="34" fill="#ffe08a" />
+    <g transform="rotate(-4 115 90)">
+      <rect x="40" y="150" width="9" height="30" rx="3" fill="#a35f1c" /><rect x="181" y="150" width="9" height="30" rx="3" fill="#a35f1c" />
+      <rect x="18" y="14" width="194" height="140" rx="12" fill="#e08a1e" stroke="#9a5a12" strokeWidth="3" />
+      <rect x="28" y="24" width="174" height="118" rx="7" fill="#fffdf6" />
+      <text x="115" y="72" textAnchor="middle" direction="rtl" className="ar ar-bold" fontSize="46" fill="#e0407f">الْفِعْلُ</text>
+      <text x="115" y="98" textAnchor="middle" fontSize="28" fontWeight="900" fill="#8b95a3">+</text>
+      <text x="115" y="136" textAnchor="middle" direction="rtl" className="ar ar-bold" fontSize="46" fill="#1e6fd0">الْفَاعِلُ</text>
+      <rect x="18" y="146" width="194" height="12" rx="4" fill="#c9771a" />
+      <rect x="150" y="141" width="34" height="7" rx="3" fill="#e0407f" />
+    </g>
+    <path d="M200 14 l10 -10 M212 30 l14 -4 M190 4 l2 -12" stroke="#ffc933" strokeWidth="6" strokeLinecap="round" />
+    <path d="M10 182 q30 -22 60 -6 q30 -18 70 0 q40 -14 80 6 v8 h-210z" fill="#6cc04a" />
+  </svg>;
+}
+
 export default function Page() {
   const [screen, setScreen] = useState<Screen>("home");
   const [nickname, setNickname] = useState("");
@@ -271,9 +290,14 @@ export default function Page() {
               if (!ex) return null;
               return <Fragment key={m.id}>
                 <div className="mp hub-new" style={ui(ex)}>
-                  <img className="hn-img" src="/images/materi-fiilfail.jpg" alt="" draggable={false} />
-                  <div className="hn-text"><span className="hn-badge">Materi {m.no}</span><span className="ar ar-bold hn-ar" dir="rtl">{m.arabic}</span><span className="hn-chip">{m.title}</span><p>{m.line}</p></div>
-                  <div className="hn-side"><span className="hn-btn">{done > 0 ? "Lanjut Belajar" : "Mulai Belajar"} ›</span><div className="hn-progress"><div className="bar"><i style={{ width: pct }} /></div><small>{done}/{TOTAL_POS} pos</small></div></div>
+                  <div className="hn-art"><FiilFailArt /></div>
+                  <i className="hn-sep" />
+                  <span className="hn-badge">Materi {m.no}</span>
+                  <span className="ar ar-bold hn-ar" dir="rtl">{m.arabic}</span>
+                  <span className="hn-chip">{m.title}</span>
+                  <span className="ar ar-bold hn-line" dir="rtl">الْجُمْلَةُ الْفِعْلِيَّةُ</span>
+                  <span className="hn-btn">{done > 0 ? "Lanjut Belajar" : "Mulai Belajar"} ›</span>
+                  <div className="hn-progress"><div className="bar"><i style={{ width: pct }} /></div><small>{done}/{TOTAL_POS} pos</small></div>
                 </div>
                 <button className="mp nav-hit hub-card" style={ui(ex)} aria-label={`Mulai belajar ${m.title}`} onClick={() => chooseMateri(m.id)} />
               </Fragment>;

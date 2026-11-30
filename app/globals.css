@@ -656,23 +656,16 @@ a.brand{text-decoration:none;color:inherit}
 .pt.obj,.pr.obj .ar{color:#5c6773}.pr.obj{background:#f1f3f6;border-color:#c9d0d9}.pr.obj small{color:#5c6773}
 .part-roles:has(.pr.obj){grid-template-columns:1fr 1fr 1fr}
 .mp-dim.sq{border-radius:calc(1.4cqw*var(--k,1))}
-/* kartu Materi 03 di Kumpulan Materi (digambar ulang menimpa kartu terkunci bawaan gambar) */
-.hub-new{display:flex;align-items:stretch;gap:calc(1.6cqw*var(--k,1));padding:calc(1.2cqw*var(--k,1)) calc(1.6cqw*var(--k,1)) calc(1.2cqw*var(--k,1)) calc(1.2cqw*var(--k,1));background:linear-gradient(135deg,#fff8ee,#ffeccf);border:calc(.35cqw*var(--k,1)) solid #f2b36a;border-radius:calc(2.4cqw*var(--k,1));box-shadow:0 calc(.4cqw*var(--k,1)) 0 #e6a04f55;pointer-events:none}
-.hn-img{flex:none;width:23%;height:100%;object-fit:cover;border-radius:calc(1.6cqw*var(--k,1));box-shadow:inset 0 0 0 calc(.25cqw*var(--k,1)) #0002}
-.hn-text{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:calc(.25cqw*var(--k,1))}
-.hn-badge{background:#f08a1c;color:#fff;font-weight:900;font-size:calc(1.35cqw*var(--k,1));padding:calc(.1cqw*var(--k,1)) calc(1.4cqw*var(--k,1));border-radius:calc(1.1cqw*var(--k,1))}
-.hn-ar{font-size:calc(2.9cqw*var(--k,1));line-height:1.45;color:#7a3d00;white-space:nowrap}
-.hn-chip{background:linear-gradient(180deg,#ffe27a,#ffc933);color:#4a2f00;font-weight:900;font-size:calc(1.45cqw*var(--k,1));padding:calc(.1cqw*var(--k,1)) calc(1.8cqw*var(--k,1));border-radius:99px;box-shadow:0 calc(.25cqw*var(--k,1)) 0 #d98f00}
-.hn-text p{margin:0;font-weight:700;color:#5b4630;font-size:calc(1.2cqw*var(--k,1));line-height:1.3}
-.hn-side{flex:none;width:27%;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:calc(1.4cqw*var(--k,1))}
-.hn-btn{display:block;text-align:center;background:linear-gradient(180deg,#f7a43a,#e8801a);color:#fff;font-weight:900;font-size:calc(1.6cqw*var(--k,1));padding:calc(1.1cqw*var(--k,1)) 0;border-radius:calc(2cqw*var(--k,1));border:calc(.3cqw*var(--k,1)) solid #fff;box-shadow:0 calc(.5cqw*var(--k,1)) 0 #b85d0a}
-.hn-progress{display:flex;align-items:center;gap:calc(1.2cqw*var(--k,1))}
-.hn-progress .bar{flex:1;height:calc(1.3cqw*var(--k,1));border-radius:99px;background:#fff;overflow:hidden;box-shadow:inset 0 1px 2px #0002}.hn-progress .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd84d,#2eb96e)}
-.hn-progress small{font-weight:900;color:#7a5a30;font-size:calc(1.15cqw*var(--k,1));white-space:nowrap}
-
-/* judul beranda: font tulisan tangan tebal (mirip contoh Canva), biru tua dengan bayangan lembut */
-.ht-main{font-family:"Kaushan Script","Pacifico","Brush Script MT",cursive!important;font-weight:400!important;font-size:9.4cqw!important;line-height:1.02!important;letter-spacing:0!important;color:#1b1f4b!important;-webkit-text-stroke:0!important;text-shadow:.45cqw .55cqw 0 #c3c9f2!important}
-/* kalimat di bawah judul beranda (menimpa kalimat bawaan gambar) */
-.home-sub{position:absolute;left:38.4%;top:46%;width:32.2%;height:13.1%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#fdefd8,#fcedd4);border-radius:1.4cqw;pointer-events:none}
-.home-sub span{font-weight:800;font-size:1.78cqw;line-height:1.38;color:#4a3a2a;white-space:nowrap}
-.hub-book .ar{font-size:calc(3.6cqw*var(--k,1));line-height:1.2;color:#ecd98f;white-space:nowrap}
+/* kartu Materi 03 di Kumpulan Materi (digambar ulang menimpa kartu terkunci bawaan gambar); tata letaknya mengikuti kartu Materi 02 */
+.hub-new{position:absolute;background:linear-gradient(135deg,#fff9f0,#ffeed6);border:calc(.4cqw*var(--k,1)) solid #f2b36a;border-radius:calc(2.8cqw*var(--k,1));box-shadow:0 calc(.4cqw*var(--k,1)) 0 #e6a04f55;pointer-events:none}
+.hub-new>*{position:absolute}
+.hn-art{left:.4%;top:8%;width:22.4%;height:84%}.hn-svg{display:block;width:100%;height:100%;overflow:visible}
+.hn-sep{left:22.9%;top:15%;width:.32%;height:68%;background:#f0b574;border-radius:3px}
+.hn-badge{left:4.2%;top:-7%;background:#f08a1c;color:#fff;font-weight:900;font-size:2.7cqw;line-height:1.5;padding:.3cqw 3.6cqw;border-radius:2.4cqw;white-space:nowrap}
+.hn-ar{left:34.5%;top:3%;font-size:5.2cqw;line-height:1.5;color:#7a3d00;white-space:nowrap}
+.hn-chip{left:34.5%;top:43%;background:linear-gradient(180deg,#ffe27a,#ffc933);color:#4a2f00;font-weight:900;font-size:2.7cqw;line-height:1.5;padding:.2cqw 3.2cqw;border-radius:99px;box-shadow:0 .3cqw 0 #d98f00;white-space:nowrap}
+.hn-line{left:34.5%;top:61%;font-size:3.5cqw;line-height:1.5;color:#e08a1e;white-space:nowrap}
+.hn-btn{left:71.6%;top:9%;width:26.8%;height:42%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#f7a43a,#e8801a);color:#fff;font-weight:900;font-size:2.8cqw;border-radius:99px;border:.45cqw solid #fff;box-shadow:0 .7cqw 0 #b85d0a}
+.hn-progress{left:72%;top:64%;width:26%;height:18%;display:flex;align-items:center;gap:1.2cqw}
+.hn-progress .bar{flex:1;height:1.5cqw;border-radius:99px;background:#fff;overflow:hidden;box-shadow:inset 0 1px 2px #0002}.hn-progress .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd84d,#2eb96e)}
+.hn-progress small{font-weight:900;color:#7a5a30;font-size:1.9cqw;white-space:nowrap}

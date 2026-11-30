@@ -88,7 +88,7 @@ export const HUB = {
     mubtada: { card: [35, 822, 955, 255] as Rect, button: [720, 893, 254, 98] as Rect, progress: [724, 1010, 248, 40] as Rect },
   } as Partial<Record<MateriId, { card: Rect; button: Rect; progress: Rect }>>,
   // kartu yang digambar ulang sepenuhnya (menimpa kartu "Materi Selanjutnya" bawaan gambar)
-  extra: { fiilfail: [35, 1108, 955, 186] as Rect } as Partial<Record<MateriId, Rect>>,
+  extra: { fiilfail: [35, 1088, 955, 212] as Rect } as Partial<Record<MateriId, Rect>>,
   // menutup baris keterangan bawaan kartu Mubtada' agar diganti الْجُمْلَةُ الاِسْمِيَّةُ
   mubtadaLine: [366, 986, 340, 64] as Rect,
   // papan sapaan di kiri atas (menimpa tulisan bawaan gambar)
